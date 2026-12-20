@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажёр ПДД РФ 2027 — Экзамен ГИБДД и Зубрёжка билетов (A/B, C/D)</title>
+  <meta name="description" content="Веб-тренажёр ПДД РФ с сохранением прогресса в IndexedDB: категории A/B и C/D, официальный экзамен ГИБДД с таймером и +5 вопросами, зубрёжка подряд и рандом, работа над ошибками и звуковое сопровождение.">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/icon-192.png" type="image/png">
+  <meta name="theme-color" content="#111827">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Тренажёр ПДД РФ 2027 — Экзамен ГИБДД и Зубрёжка билетов (A/B, C/D)">
+  <meta property="og:description" content="Бесплатный тренажёр билетов ПДД РФ 2027: официальный экзамен ГИБДД с таймером, хардкор-зубрёжка, шпаргалки и работа над ошибками.">
+  <meta property="og:image" content="img/og-preview.webp">
+  <link rel="canonical" href="https://pddbazar.ru/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Тренажёр ПДД РФ 2027 (категории A/B и C/D)", "url": "https://pddbazar.ru/", "applicationCategory": "EducationalApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько вопросов в экзаменационном билете ПДД 2027?", "acceptedAnswer": {"@type": "Answer", "text": "В каждом из 40 билетов категорий A/B и C/D содержится 20 вопросов. На экзамене в ГИБДД отводится 20 минут и допускается до 2 ошибок в разных тематических блоках (+5 дополнительных вопросов за каждую ошибку)."}}, {"@type": "Question", "name": "Можно ли решать билеты ПДД 2027 без интернета?", "acceptedAnswer": {"@type": "Answer", "text": "Да, тренажёр поддерживает установку на главный экран смартфона (PWA) и сохраняет весь прогресс и оба комплекта билетов в браузере (IndexedDB)."}}]}]}</script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+    <header class="topbar">
+      <div class="brand" onclick="renderHome()" title="На главный экран">
+        <span class="brand-logo">ПДД 2027</span>
+        <span class="brand-name">Тренажёр</span>
+      </div>
+      <div class="top-controls">
+        <div class="cat-switch" role="group" aria-label="Выбор категории прав">
+          <button id="btnCatAB" class="cat-btn active" onclick="switchCategory('AB')">A / B</button>
+          <button id="btnCatCD" class="cat-btn" onclick="switchCategory('CD')">C / D</button>
+        </div>
+        <button id="btnInstall" class="install-btn" onclick="installToHomeScreen()" title="Установить на экран">📲 <span class="install-label">На экран</span></button>
+        <button id="btnSound" class="icon-btn" onclick="toggleSound()" aria-label="Звук">🔊</button>
+      </div>
+    </header>
+
+    <!-- СТАТИСТИКА ИЗ INDEXEDDB -->
+    <section class="stats-bar" aria-label="Статистика обучения">
+      <div class="stat-tile">
+        <span class="stat-label">Изучено вопросов</span>
+        <span id="statSolved" class="stat-val accent">0 / 800</span>
+        <div class="progress-track"><div id="statProgressFill" class="progress-fill"></div></div>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">Сдано билетов</span>
+        <span id="statTickets" class="stat-val ok">0 / 40</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">Ошибок к повтору</span>
+        <span id="statMistakes" class="stat-val warn">0</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">Цель дня (Streak)</span>
+        <span id="statDaily" class="stat-val">0 / 20 (🔥 0 дн.)</span>
+      </div>
+    </section>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <main id="viewHome">
+      <!-- БАННЕР ВЫЗОВА ОТ ДРУГА (ЕСЛИ ПЕРЕШЛИ ПО ССЫЛКЕ) -->
+      <div id="challengeBanner" class="challenge-box hidden">
+        <div style="flex:1;min-width:220px;">
+          <strong style="display:block;font-size:1.05rem;margin-bottom:4px;">⚔️ Вызов от друга!</strong>
+          <span id="challengeInfo" style="font-size:0.9rem;color:#cbd5e1;"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn btn-primary" onclick="acceptChallenge()">Принять вызов →</button>
+          <button type="button" class="icon-btn" onclick="dismissChallenge()" title="Закрыть приглашение" aria-label="Закрыть приглашение">✕</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <h1>Подготовка к экзамену ПДД</h1>
+        <p class="lead">Прогресс, ударный режим, избранное и ошибки сохраняются в браузере (IndexedDB) отдельно для A/B и C/D.</p>
+
+        <div class="modes-grid">
+          <button class="mode-card" onclick="startExam()">
+            <div class="mode-head">
+              <span>🎓 Экзамен ГИБДД</span>
+              <span class="badge err">20 мин • +5 за ошибку</span>
+            </div>
+            <span class="mode-desc">20 вопросов из 4 блоков. Допускается до 2 ошибок в разных блоках (+5 доп. вопросов за каждую).</span>
+          </button>
+
+          <button class="mode-card" onclick="startDrillSequential()">
+            <div class="mode-head">
+              <span>🔥 Зубрёжка: Билеты подряд</span>
+              <span id="drillSeqBadge" class="badge purple">Рекорд: 0</span>
+            </div>
+            <span class="mode-desc">Все 800 вопросов по порядку с 1-го билета. Любая ошибка возвращает в самое начало на вопрос №1!</span>
+          </button>
+
+          <button class="mode-card" onclick="startDrillRandom()">
+            <div class="mode-head">
+              <span>🎲 Зубрёжка: Рандом</span>
+              <span id="drillRndBadge" class="badge purple">Рекорд: 0</span>
+            </div>
+            <span class="mode-desc">Случайный поток из всех 800 вопросов. Ошибка сбрасывает серию и заново перемешивает колоду.</span>
+          </button>
+
+          <button class="mode-card" onclick="startMistakes()">
+            <div class="mode-head">
+              <span>🛠 Работа над ошибками</span>
+              <span id="mistakesBadge" class="badge warn">0 шт.</span>
+            </div>
+            <span class="mode-desc">Вопросы с промахами. Чтобы убрать вопрос из списка, ответь на него верно 2 раза.</span>
+          </button>
+
+          <button id="cardUniqueCD" class="mode-card hidden" onclick="startUniqueCD()">
+            <div class="mode-head">
+              <span>🚛 Только отличия C/D</span>
+              <span class="badge ok">~220 вопросов</span>
+            </div>
+            <span class="mode-desc">Только те вопросы грузовиков и автобусов, которых нет в легковой категории A/B.</span>
+          </button>
+
+          <button class="mode-card" onclick="startFavorites()">
+            <div class="mode-head">
+              <span>⭐ Избранные вопросы</span>
+              <span id="favBadge" class="badge">0 шт.</span>
+            </div>
+            <span class="mode-desc">Сложные вопросы, которые ты отметил звёздочкой для повторения перед экзаменом.</span>
+          </button>
+
+          <button class="mode-card" onclick="createInstantChallenge()">
+            <div class="mode-head">
+              <span>⚔️ Вызов другу</span>
+              <span class="badge">Дуэль 20 вопросов</span>
+            </div>
+            <span class="mode-desc">Создай ссылку-челлендж на 20 вопросов, отправь другу и сравните, кто быстрее и точнее.</span>
+          </button>
+
+          <button class="mode-card" onclick="openCheatsheet('regulator')">
+            <div class="mode-head">
+              <span>📖 Шпаргалки ПДД</span>
+              <span class="badge ok">Регулировщик • Штрафы</span>
+            </div>
+            <span class="mode-desc">Быстрые таблицы: жесты регулировщика, разрешённая скорость и главные штрафы КоАП РФ.</span>
+          </button>
+        </div>
+
+        <div id="homeChallengeToast" class="share-toast hidden" style="margin-top:14px;"></div>
+        <!-- РЕКЛАМНЫЙ СЛОТ №3 НА ГЛАВНОЙ -->
+        <div id="promoHomeSlot" class="promo-wrap">
+          <a href="#promo-autoschool" class="promo-card" style="--promo-accent:#3b82f6" rel="nofollow sponsored" onclick="event.preventDefault(); alert('Это нативный рекламный блок №1 (Главная). Настраивается в файле promo.js.');">
+            <div class="promo-top"><span class="promo-badge">Реклама • Автошколы РФ</span><span class="promo-erid">erid: demo-2027</span></div>
+            <div class="promo-row">
+              <div class="promo-icon" aria-hidden="true">🚗</div>
+              <div class="promo-copy"><strong class="promo-title">Онлайн-автошкола 2027: теория в смартфоне + вождение рядом с домом</strong><p class="promo-desc">Подготовка к экзамену ГИБДД с гарантией сдачи. Первый урок бесплатно, рассрочка 0%.</p></div>
+              <span class="promo-btn">Выбрать город →</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <details class="card spoiler-card">
+        <summary class="spoiler-summary">
+          <span class="spoiler-title">📚 База знаний и шпаргалки ПДД 2027</span>
+          <span class="spoiler-right"><span class="badge">5 разделов</span><span class="spoiler-arrow">▼</span></span>
+        </summary>
+        <div class="spoiler-body">
+        <div class="topics-grid">
+          <a href="shpargalki/lovushki-pdd.html" class="topic-btn" style="text-decoration:none;color:inherit;"><span>⚠️ Топ-30 вопросов-ловушек в билетах ПДД 2027</span><span class="topic-count">Разбор →</span></a>
+          <a href="shpargalki/otlichiya-cd.html" class="topic-btn" style="text-decoration:none;color:inherit;"><span>🚛 Отличия билетов C/D от A/B (уникальные вопросы)</span><span class="topic-count">Список →</span></a>
+          <a href="shpargalki/regulirovshchik.html" class="topic-btn" style="text-decoration:none;color:inherit;"><span>👮 Жесты регулировщика — таблица и мнемоника</span><span class="topic-count">п. 6.10 ПДД →</span></a>
+          <a href="shpargalki/skorost.html" class="topic-btn" style="text-decoration:none;color:inherit;"><span>⚡ Разрешённая скорость движения (таблица 2027)</span><span class="topic-count">п. 10.2–10.3 →</span></a>
+          <a href="shpargalki/shtrafy-koap.html" class="topic-btn" style="text-decoration:none;color:inherit;"><span>📋 Таблица штрафов ГИБДД (КоАП РФ 2027)</span><span class="topic-count">Глава 12 →</span></a>
+        </div>
+        </div>
+      </details>
+
+      <details class="card spoiler-card">
+        <summary class="spoiler-summary">
+          <div class="spoiler-left">
+            <span class="spoiler-title">📝 Экзаменационные билеты (1–40)</span>
+            <div class="mini-progress"><div id="ticketsSpoilerFill" class="mini-progress-fill"></div></div>
+          </div>
+          <span class="spoiler-right"><span id="ticketsSpoilerBadge" class="badge ok">0 / 40</span><span class="spoiler-arrow">▼</span></span>
+        </summary>
+        <div class="spoiler-body">
+        <div id="ticketsGrid" class="tickets-grid"></div>
+        </div>
+      </details>
+
+      <details class="card spoiler-card">
+        <summary class="spoiler-summary">
+          <div class="spoiler-left">
+            <span class="spoiler-title">🗂 Тренировка по темам ПДД</span>
+            <div class="mini-progress"><div id="topicsSpoilerFill" class="mini-progress-fill"></div></div>
+          </div>
+          <span class="spoiler-right"><span id="topicsSpoilerBadge" class="badge">0 / 800</span><span class="spoiler-arrow">▼</span></span>
+        </summary>
+        <div class="spoiler-body">
+        <div id="topicsGrid" class="topics-grid"></div>
+        </div>
+      </details>
+
+      <div style="text-align:right;">
+        <button class="btn btn-ghost" onclick="resetCategoryProgress()">Сбросить прогресс текущей категории</button>
+      </div>
+    </main>
+
+    <!-- ЭКРАН ТЕСТИРОВАНИЯ -->
+    <section id="viewQuiz" class="card hidden">
+      <div class="quiz-header">
+        <div class="quiz-title-wrap">
+          <span id="quizTitle" class="quiz-title">Билет №1</span>
+          <span id="quizCounter" class="badge">Вопрос 1 из 20</span>
+        </div>
+        <div class="quiz-meta">
+          <button id="btnShuffle" type="button" class="toggle-pill" onclick="toggleShuffleAnswers()">🔀 Перемешать</button>
+          <span id="timerPill" class="timer-pill hidden">⏱ 20:00</span>
+        </div>
+      </div>
+
+      <div id="drillBanner" class="drill-banner hidden"></div>
+
+      <div id="qDots" class="q-dots"></div>
+
+      <div id="quizBody" class="quiz-body">
+        <div id="qImageBox" class="q-image-box hidden">
+          <img id="qImage" src="" alt="Иллюстрация дорожной ситуации ПДД">
+        </div>
+        <div>
+          <div class="question-box">
+            <div class="q-top-row">
+              <span id="qTopicTag" class="q-topic-tag">Тема</span>
+              <button id="btnFavQuestion" type="button" class="fav-btn" onclick="toggleFavoriteCurrent()" title="Добавить в избранное" aria-label="В избранное">☆</button>
+            </div>
+            <p id="qText" class="q-text"></p>
+          </div>
+          <div id="qAnswers" class="answers-list"></div>
+        </div>
+      </div>
+
+      <div class="quiz-footer">
+        <button class="btn btn-ghost" onclick="renderHome()">← На главную</button>
+        <button id="btnNext" class="btn btn-primary" onclick="nextQuestion()">Дальше →</button>
+      </div>
+
+      <div id="qTip" class="tip-box hidden"></div>
+      <!-- РЕКЛАМНЫЙ СЛОТ №1 (ПОСЛЕ ОТВЕТА ПОД РАЗБОРОМ) -->
+      <div id="promoQuizSlot" class="promo-wrap hidden"></div>
+    </section>
+
+    <!-- ЭКРАН РЕЗУЛЬТАТА -->
+    <section id="viewResult" class="card hidden">
+      <div class="result-hero">
+        <span id="resStatusBadge" class="result-status pass">✅ ЗАЧЁТ</span>
+        <h1 id="resTitle">Экзамен сдан!</h1>
+        <p id="resDesc" class="lead" style="max-width:560px;margin:8px auto 0;"></p>
+
+        <div class="result-grid">
+          <div class="stat-tile">
+            <span class="stat-label">Верно</span>
+            <span id="resOk" class="stat-val ok">20 / 20</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Ошибок</span>
+            <span id="resErr" class="stat-val warn">0</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Время</span>
+            <span id="resTime" class="stat-val">0м 0с</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="shareCurrentResult()">📸 Поделиться карточкой</button>
+          <button class="btn btn-ghost" onclick="copyChallengeLink()">⚔️ Бросить вызов другу</button>
+          <button class="btn btn-ghost" onclick="startMistakes()">Разобрать ошибки</button>
+          <button class="btn btn-ghost" onclick="renderHome()">На главную</button>
+        </div>
+        <div id="shareToast" class="share-toast hidden"></div>
+
+        <!-- РЕКЛАМНЫЙ СЛОТ №2 НА ЭКРАНЕ ФИНИША -->
+        <div id="promoFinishSlot" class="promo-wrap hidden" style="text-align:left;max-width:680px;margin:20px auto 0;"></div>
+      </div>
+    </section>
+    <footer class="app-footer">
+      <span>© 2027 Тренажёр ПДД РФ (Категории A/B и C/D) • Работает офлайн</span>
+      <div class="footer-links">
+        <button type="button" onclick="installToHomeScreen()">Установить приложение</button>
+        <button type="button" onclick="openCheatsheet('fines')">Штрафы КоАП</button>
+        <button type="button" onclick="openLegalInfo()">О проекте и конфиденциальность</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ИНФО / УСТАНОВКИ -->
+  <div id="infoModal" class="modal-backdrop hidden" onclick="if(event.target===this) this.classList.add('hidden')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="infoModalTitle" style="margin:0;">Информация</h2>
+        <button class="icon-btn" onclick="document.getElementById('infoModal').classList.add('hidden')">✕ Закрыть</button>
+      </div>
+      <div id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ШПАРГАЛОК -->
+  <div id="cheatModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCheatsheet()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="cheatTitle" style="margin:0;">Шпаргалки ПДД</h2>
+        <button class="icon-btn" onclick="closeCheatsheet()">✕ Закрыть</button>
+      </div>
+      <div class="cheat-tabs">
+        <button class="icon-btn cheat-tab-btn" data-tab="regulator" onclick="renderCheatTab('regulator')">Жесты регулировщика</button>
+        <button class="icon-btn cheat-tab-btn" data-tab="speeds" onclick="renderCheatTab('speeds')">Скорость</button>
+        <button class="icon-btn cheat-tab-btn" data-tab="fines" onclick="renderCheatTab('fines')">Штрафы КоАП</button>
+      </div>
+      <div id="cheatBody"></div>
+    </div>
+  </div>
+
+  <script src="db.js?v=6" defer></script>
+  <script src="sound.js?v=6" defer></script>
+  <script src="promo.js?v=6" defer></script>
+  <script src="share.js?v=7" defer></script>
+  <script src="app.js?v=11" defer></script>
+</body>
+</html>

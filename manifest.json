@@ -1,0 +1,22 @@
+{
+  "name": "Тренажёр ПДД РФ 2027 — Билеты и Экзамен ГИБДД",
+  "short_name": "ПДД 2027",
+  "description": "Официальные билеты ПДД РФ 2027 (A/B и C/D), экзамен ГИБДД, зубрёжка и работа над ошибками офлайн.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080c14",
+  "theme_color": "#111827",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

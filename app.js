@@ -589,7 +589,7 @@ function renderQuestion() {
   const nextBtn = document.getElementById("btnNext");
   if (session.drillResetPending) {
     nextBtn.className = "btn btn-danger";
-    nextBtn.textContent = "↺ Начать сначала (вопрос №1)";
+    nextBtn.textContent = "↺ Сначала";
   } else {
     nextBtn.className = "btn btn-primary";
     nextBtn.textContent = session.index === session.questions.length - 1 ? "Завершить" : "Дальше →";

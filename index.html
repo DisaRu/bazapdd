@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Тренажёр ПДД РФ 2027 — Экзамен ГИБДД и Зубрёжка билетов (A/B, C/D)</title>
   <meta name="description" content="Веб-тренажёр ПДД РФ с сохранением прогресса в IndexedDB: категории A/B и C/D, официальный экзамен ГИБДД с таймером и +5 вопросами, зубрёжка подряд и рандом, работа над ошибками и звуковое сопровождение.">
-  <link rel="stylesheet" href="styles.css?v=20&old=10">
+  <link rel="stylesheet" href="styles.css?v=24">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="img/icon-192.png" type="image/png">
   <meta name="theme-color" content="#111827">
@@ -15,7 +15,7 @@
   <meta property="og:image" content="img/og-preview.webp">
   <link rel="canonical" href="https://pddbazar.ru/">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Тренажёр ПДД РФ 2027 (категории A/B и C/D)", "url": "https://pddbazar.ru/", "applicationCategory": "EducationalApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько вопросов в экзаменационном билете ПДД 2027?", "acceptedAnswer": {"@type": "Answer", "text": "В каждом из 40 билетов категорий A/B и C/D содержится 20 вопросов. На экзамене в ГИБДД отводится 20 минут и допускается до 2 ошибок в разных тематических блоках (+5 дополнительных вопросов за каждую ошибку)."}}, {"@type": "Question", "name": "Можно ли решать билеты ПДД 2027 без интернета?", "acceptedAnswer": {"@type": "Answer", "text": "Да, тренажёр поддерживает установку на главный экран смартфона (PWA) и сохраняет весь прогресс и оба комплекта билетов в браузере (IndexedDB)."}}]}]}</script>
-<script src="theme.js?v=2"></script>
+<script src="theme.js?v=3"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -27,7 +27,7 @@
           <span class="brand-name">Тренажёр</span>
         </div>
         <div class="action-pills">
-          <button id="btnInstall" class="install-btn" onclick="installToHomeScreen()" title="Установить на экран"><span class="pill-ico">📲</span><span class="install-label">На экран</span></button>
+          <button id="btnInstall" class="install-btn" onclick="installToHomeScreen()" title="Установить на экран"><span class="pill-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="install-label">На экран</span></button>
           <div class="theme-picker-wrap">
             <button id="btnTheme" class="icon-btn theme-btn" onclick="PddTheme.toggleMenu()" aria-label="Цветовая схема" aria-expanded="false" title="Цветовая схема">🎨<span id="themeCurrentDot" class="theme-dot"></span></button>
             <div id="themePopover" class="theme-popover hidden" role="menu" aria-label="Выбор цветовой схемы"></div>
@@ -167,13 +167,13 @@
           <span class="spoiler-right"><span class="badge">6 разделов</span><span class="spoiler-arrow">▼</span></span>
         </summary>
         <div class="spoiler-body">
-        <div class="topics-grid">
-                    <a href="shpargalki/dorozhnye-znaki.html" class="topic-btn" style="text-decoration:none;color:inherit;"><span>🛑 Все дорожные знаки РФ 2027 (310 знаков с фото)</span><span class="topic-count">Таблица →</span></a>
-          <a href="shpargalki/lovushki-pdd.html" class="topic-btn" style="text-decoration:none;color:inherit;"><span>⚠️ Топ-30 вопросов-ловушек в билетах ПДД 2027</span><span class="topic-count">Разбор →</span></a>
-          <a href="shpargalki/otlichiya-cd.html" class="topic-btn" style="text-decoration:none;color:inherit;"><span>🚛 Отличия билетов C/D от A/B (уникальные вопросы)</span><span class="topic-count">Список →</span></a>
-          <a href="shpargalki/regulirovshchik.html" class="topic-btn" style="text-decoration:none;color:inherit;"><span>👮 Жесты регулировщика — таблица и мнемоника</span><span class="topic-count">п. 6.10 ПДД →</span></a>
-          <a href="shpargalki/skorost.html" class="topic-btn" style="text-decoration:none;color:inherit;"><span>⚡ Разрешённая скорость движения (таблица 2027)</span><span class="topic-count">п. 10.2–10.3 →</span></a>
-          <a href="shpargalki/shtrafy-koap.html" class="topic-btn" style="text-decoration:none;color:inherit;"><span>📋 Таблица штрафов ГИБДД (КоАП РФ 2027)</span><span class="topic-count">Глава 12 →</span></a>
+        <div class="guides-grid">
+                    <a href="shpargalki/dorozhnye-znaki.html" class="guide-link" style="text-decoration:none;color:inherit;"><span>🛑 Все дорожные знаки РФ 2027 (310 знаков с фото)</span><span class="topic-count">Таблица →</span></a>
+          <a href="shpargalki/lovushki-pdd.html" class="guide-link" style="text-decoration:none;color:inherit;"><span>⚠️ Топ-30 вопросов-ловушек в билетах ПДД 2027</span><span class="topic-count">Разбор →</span></a>
+          <a href="shpargalki/otlichiya-cd.html" class="guide-link" style="text-decoration:none;color:inherit;"><span>🚛 Отличия билетов C/D от A/B (уникальные вопросы)</span><span class="topic-count">Список →</span></a>
+          <a href="shpargalki/regulirovshchik.html" class="guide-link" style="text-decoration:none;color:inherit;"><span>👮 Жесты регулировщика — таблица и мнемоника</span><span class="topic-count">п. 6.10 ПДД →</span></a>
+          <a href="shpargalki/skorost.html" class="guide-link" style="text-decoration:none;color:inherit;"><span>⚡ Разрешённая скорость движения (таблица 2027)</span><span class="topic-count">п. 10.2–10.3 →</span></a>
+          <a href="shpargalki/shtrafy-koap.html" class="guide-link" style="text-decoration:none;color:inherit;"><span>📋 Таблица штрафов ГИБДД (КоАП РФ 2027)</span><span class="topic-count">Глава 12 →</span></a>
         </div>
         </div>
       </details>

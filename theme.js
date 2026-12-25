@@ -155,6 +155,7 @@ const PddTheme = (() => {
     document.addEventListener('click', e => {
       if (!e.target.closest('.theme-picker-wrap')) toggleMenu(false);
     });
+    window.addEventListener('pageshow', () => { apply(getSaved(), false); toggleMenu(false); updateFullscreenBtn(); });
     document.addEventListener('fullscreenchange', updateFullscreenBtn);
     document.addEventListener('webkitfullscreenchange', updateFullscreenBtn);
     updateFullscreenBtn();

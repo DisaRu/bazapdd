@@ -998,3 +998,15 @@ details[open] .spoiler-arrow { transform: rotate(180deg); }
 }
 
 .btn:disabled { opacity: 0.42; cursor: not-allowed; pointer-events: none; }
+
+@media (max-width: 759px) {
+  body.in-quiz .app-shell {
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+  body.in-quiz .topbar {
+    display: none;
+  }
+  body.in-quiz #viewQuiz {
+    margin-top: 0;
+  }
+}

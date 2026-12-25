@@ -175,6 +175,7 @@ window.renderHome = () => {
   stopTimer();
   session = null;
   document.getElementById("viewHome").classList.remove("hidden");
+  document.body.classList.remove("in-quiz");
   document.getElementById("viewQuiz").classList.add("hidden");
   document.getElementById("viewResult").classList.add("hidden");
   updateDashboard();
@@ -276,7 +277,9 @@ function beginSession(cfg) {
 
   document.getElementById("viewHome").classList.add("hidden");
   document.getElementById("viewResult").classList.add("hidden");
+  document.body.classList.add("in-quiz");
   document.getElementById("viewQuiz").classList.remove("hidden");
+  window.scrollTo(0, 0);
 
   const timerPill = document.getElementById("timerPill");
   if (cfg.timerSec) {
@@ -809,6 +812,7 @@ async function finishSession(timeOut = false) {
     challengeUrl
   };
 
+  document.body.classList.remove("in-quiz");
   document.getElementById("viewQuiz").classList.add("hidden");
   document.getElementById("viewResult").classList.remove("hidden");
   document.getElementById("shareToast").classList.add("hidden");

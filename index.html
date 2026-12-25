@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Тренажёр ПДД РФ 2027 — Экзамен ГИБДД и Зубрёжка билетов (A/B, C/D)</title>
   <meta name="description" content="Веб-тренажёр ПДД РФ с сохранением прогресса в IndexedDB: категории A/B и C/D, официальный экзамен ГИБДД с таймером и +5 вопросами, зубрёжка подряд и рандом, работа над ошибками и звуковое сопровождение.">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=20&old=10">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="img/icon-192.png" type="image/png">
   <meta name="theme-color" content="#111827">
@@ -15,6 +15,7 @@
   <meta property="og:image" content="img/og-preview.webp">
   <link rel="canonical" href="https://pddbazar.ru/">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Тренажёр ПДД РФ 2027 (категории A/B и C/D)", "url": "https://pddbazar.ru/", "applicationCategory": "EducationalApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько вопросов в экзаменационном билете ПДД 2027?", "acceptedAnswer": {"@type": "Answer", "text": "В каждом из 40 билетов категорий A/B и C/D содержится 20 вопросов. На экзамене в ГИБДД отводится 20 минут и допускается до 2 ошибок в разных тематических блоках (+5 дополнительных вопросов за каждую ошибку)."}}, {"@type": "Question", "name": "Можно ли решать билеты ПДД 2027 без интернета?", "acceptedAnswer": {"@type": "Answer", "text": "Да, тренажёр поддерживает установку на главный экран смартфона (PWA) и сохраняет весь прогресс и оба комплекта билетов в браузере (IndexedDB)."}}]}]}</script>
+<script>try{var t=localStorage.getItem("pdd_theme_v1");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body>
   <div class="app-shell">
@@ -30,6 +31,11 @@
           <button id="btnCatCD" class="cat-btn" onclick="switchCategory('CD')">C / D</button>
         </div>
         <button id="btnInstall" class="install-btn" onclick="installToHomeScreen()" title="Установить на экран">📲 <span class="install-label">На экран</span></button>
+        <div class="theme-picker-wrap">
+          <button id="btnTheme" class="icon-btn theme-btn" onclick="PddTheme.toggleMenu()" aria-label="Цветовая схема" aria-expanded="false" title="Цветовая схема">🎨<span id="themeCurrentDot" class="theme-dot"></span></button>
+          <div id="themePopover" class="theme-popover hidden" role="menu" aria-label="Выбор цветовой схемы"></div>
+        </div>
+        <button id="btnFullscreen" class="icon-btn fs-btn" onclick="PddTheme.toggleFullscreen()" aria-label="На весь экран" title="На весь экран"><span class="fs-ico">⛶</span><span class="fs-label">Весь экран</span></button>
         <button id="btnSound" class="icon-btn" onclick="toggleSound()" aria-label="Звук">🔊</button>
       </div>
     </header>
@@ -315,6 +321,7 @@
     </div>
   </div>
 
+  <script src="theme.js?v=1" defer></script>
   <script src="db.js?v=6" defer></script>
   <script src="sound.js?v=6" defer></script>
   <script src="promo.js?v=6" defer></script>

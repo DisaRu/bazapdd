@@ -30,6 +30,9 @@ const PddTheme = (() => {
     syncUI();
   }
 
+  // Мгновенно ставим тему ещё до отрисовки body (без мигания экрана)
+  apply(getSaved(), false);
+
   function syncUI() {
     document.querySelectorAll('[data-theme-pick]').forEach(btn => {
       const active = btn.getAttribute('data-theme-pick') === current;
@@ -66,8 +69,8 @@ const PddTheme = (() => {
     btn.setAttribute('aria-pressed', fs ? 'true' : 'false');
     btn.title = fs ? 'Выйти из полноэкранного режима' : 'На весь экран';
     btn.innerHTML = fs
-      ? '<span class="fs-ico">🗗</span><span class="fs-label">Свернуть</span>'
-      : '<span class="fs-ico">⛶</span><span class="fs-label">Весь экран</span>';
+      ? '<span class="pill-ico">🗗</span><span class="fs-label">Свернуть</span>'
+      : '<span class="pill-ico">⛶</span><span class="fs-label">Весь экран</span>';
   }
 
   async function toggleFullscreen() {
@@ -86,6 +89,30 @@ const PddTheme = (() => {
       if (btn) btn.classList.toggle('active', document.body.classList.contains('pseudo-fullscreen'));
     }
     updateFullscreenBtn();
+  }
+
+  function injectSubpageControls() {
+    if (document.getElementById('themePopover')) return;
+    const topbar = document.querySelector('.topbar');
+    if (!topbar) return;
+    topbar.classList.add('topbar-subpage');
+
+    const cta = topbar.querySelector('.btn-primary');
+    const controls = document.createElement('div');
+    controls.className = 'action-pills subpage-pills';
+    controls.innerHTML =
+      `<div class="theme-picker-wrap">` +
+      `  <button id="btnTheme" type="button" class="icon-btn theme-btn" onclick="PddTheme.toggleMenu()" aria-label="Цветовая схема" aria-expanded="false" title="Цветовая схема"><span class="pill-ico">🎨</span><span id="themeCurrentDot" class="theme-dot"></span></button>` +
+      `  <div id="themePopover" class="theme-popover hidden" role="menu" aria-label="Выбор цветовой схемы"></div>` +
+      `</div>` +
+      `<button id="btnFullscreen" type="button" class="icon-btn fs-btn" onclick="PddTheme.toggleFullscreen()" aria-label="На весь экран" title="На весь экран"><span class="pill-ico">⛶</span><span class="fs-label">Весь экран</span></button>`;
+
+    if (cta) {
+      cta.classList.add('subpage-cta');
+      topbar.insertBefore(controls, cta);
+    } else {
+      topbar.appendChild(controls);
+    }
   }
 
   function attachRipple() {
@@ -108,7 +135,7 @@ const PddTheme = (() => {
   }
 
   function init() {
-    apply(getSaved(), false);
+    injectSubpageControls();
     const pop = document.getElementById('themePopover');
     if (pop) {
       pop.innerHTML = THEMES.map(t =>
@@ -124,6 +151,7 @@ const PddTheme = (() => {
         toggleMenu(false);
       });
     }
+    syncUI();
     document.addEventListener('click', e => {
       if (!e.target.closest('.theme-picker-wrap')) toggleMenu(false);
     });

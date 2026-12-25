@@ -1003,7 +1003,8 @@ details[open] .spoiler-arrow { transform: rotate(180deg); }
   body.in-quiz .app-shell {
     padding-top: max(8px, env(safe-area-inset-top));
   }
-  body.in-quiz .topbar {
+  body.in-quiz .topbar,
+  body.in-quiz .stats-bar {
     display: none;
   }
   body.in-quiz #viewQuiz {

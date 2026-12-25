@@ -492,10 +492,10 @@ function renderQuestion() {
     const best = session.mode === "drill_seq" ? p.drillBestSeq : p.drillBestRnd;
     if (session.drillResetPending) {
       drillBanner.classList.add("reset-flash");
-      drillBanner.innerHTML = `<span>❌ Ошибка! В режиме зубрёжки серия обнуляется — возврат к вопросу №1.</span><span>Рекорд: ${best}</span>`;
+      drillBanner.innerHTML = `<span>❌ Серия сброшена</span><span>Рекорд: ${best}</span>`;
     } else {
       drillBanner.classList.remove("reset-flash");
-      drillBanner.innerHTML = `<span>🔥 Серия без ошибок: <strong>${session.index}</strong> (ошибка вернёт на вопрос №1)</span><span>Рекорд: ${best}</span>`;
+      drillBanner.innerHTML = `<span>🔥 Серия: <strong>${session.index}</strong></span><span>Рекорд: ${best}</span>`;
     }
   } else {
     drillBanner.classList.add("hidden");
@@ -522,6 +522,10 @@ function renderQuestion() {
     dotsHtml += `<button class="${cls}" ${clickable}>${i + 1}</button>`;
   }
   dotsEl.innerHTML = dotsHtml;
+  const activeDot = dotsEl.querySelector(".q-dot.active");
+  if (activeDot) {
+    dotsEl.scrollTo({ left: Math.max(0, activeDot.offsetLeft - dotsEl.clientWidth / 2 + activeDot.offsetWidth / 2), behavior: "smooth" });
+  }
 
   const bodyEl = document.getElementById("quizBody");
   const imgBox = document.getElementById("qImageBox");

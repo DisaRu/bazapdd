@@ -434,18 +434,6 @@ window.toggleFavoriteCurrent = async () => {
   PddSound.click();
   await saveState();
   renderQuestion();
-
-  clearAutoNextTimer();
-  if (isOk && autoNextEnabled) {
-    const expectedSession = session;
-    const expectedIndex = session.index;
-    autoNextTimer = setTimeout(() => {
-      autoNextTimer = null;
-      if (session === expectedSession && session.index === expectedIndex && !document.getElementById("viewQuiz").classList.contains("hidden")) {
-        nextQuestion();
-      }
-    }, 650);
-  }
 };
 
 window.resetCategoryProgress = async () => {
@@ -660,6 +648,23 @@ window.chooseAnswer = async (idx) => {
 
   await saveState();
   renderQuestion();
+
+  clearAutoNextTimer();
+  if (isOk && autoNextEnabled) {
+    const expectedSession = session;
+    const expectedIndex = session.index;
+    autoNextTimer = setTimeout(() => {
+      autoNextTimer = null;
+      if (
+        session &&
+        session === expectedSession &&
+        session.index === expectedIndex &&
+        !document.getElementById("viewQuiz").classList.contains("hidden")
+      ) {
+        nextQuestion();
+      }
+    }, 650);
+  }
 };
 
 let autoNextEnabled = false;

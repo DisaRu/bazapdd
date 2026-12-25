@@ -1,4 +1,4 @@
-const CACHE_NAME = "pdd-2027-offline-v6";
+const CACHE_NAME = "pdd-2027-offline-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",

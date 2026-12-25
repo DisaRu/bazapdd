@@ -963,3 +963,23 @@ details[open] .spoiler-arrow { transform: rotate(180deg); }
 [data-theme="daylight"] .crumbs a {
   color: var(--accent) !important;
 }
+
+
+.quiz-next-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.auto-next-btn {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.05rem;
+}
+.auto-next-btn.locked {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ok) 25%, transparent);
+}

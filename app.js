@@ -98,6 +98,7 @@ window.switchCategory = async (cat) => {
 window.toggleSound = async () => {
   STATE.sound = !STATE.sound;
   PddSound.setEnabled(STATE.sound);
+  syncAutoNextBtn();
   if (STATE.sound) PddSound.click();
   updateHeaderToggles();
   await saveState();
@@ -170,6 +171,7 @@ function stopTimer() {
 }
 
 window.renderHome = () => {
+  clearAutoNextTimer();
   stopTimer();
   session = null;
   document.getElementById("viewHome").classList.remove("hidden");
@@ -432,6 +434,18 @@ window.toggleFavoriteCurrent = async () => {
   PddSound.click();
   await saveState();
   renderQuestion();
+
+  clearAutoNextTimer();
+  if (isOk && autoNextEnabled) {
+    const expectedSession = session;
+    const expectedIndex = session.index;
+    autoNextTimer = setTimeout(() => {
+      autoNextTimer = null;
+      if (session === expectedSession && session.index === expectedIndex && !document.getElementById("viewQuiz").classList.contains("hidden")) {
+        nextQuestion();
+      }
+    }, 650);
+  }
 };
 
 window.resetCategoryProgress = async () => {
@@ -648,7 +662,38 @@ window.chooseAnswer = async (idx) => {
   renderQuestion();
 };
 
+let autoNextEnabled = false;
+let autoNextTimer = null;
+try { autoNextEnabled = localStorage.getItem("pdd_auto_next_v1") === "1"; } catch {}
+
+function clearAutoNextTimer() {
+  if (autoNextTimer) {
+    clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+  }
+}
+
+function syncAutoNextBtn() {
+  const btn = document.getElementById("btnAutoNext");
+  if (!btn) return;
+  btn.classList.toggle("locked", autoNextEnabled);
+  btn.setAttribute("aria-pressed", autoNextEnabled ? "true" : "false");
+  btn.textContent = autoNextEnabled ? "🔒" : "🔓";
+  btn.title = autoNextEnabled
+    ? "Автопереход при правильном ответе: ВКЛ"
+    : "Автопереход при правильном ответе: ВЫКЛ";
+}
+
+window.toggleAutoNext = () => {
+  autoNextEnabled = !autoNextEnabled;
+  clearAutoNextTimer();
+  try { localStorage.setItem("pdd_auto_next_v1", autoNextEnabled ? "1" : "0"); } catch {}
+  if (window.PddSound) PddSound.click();
+  syncAutoNextBtn();
+};
+
 window.nextQuestion = () => {
+  clearAutoNextTimer();
   if (!session) return;
 
   if (session.drillResetPending) {

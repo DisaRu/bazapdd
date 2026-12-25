@@ -1011,3 +1011,12 @@ details[open] .spoiler-arrow { transform: rotate(180deg); }
     margin-top: 0;
   }
 }
+
+.mode-card.drill-seq-card {
+  border: 2px solid var(--warn);
+  box-shadow: 0 0 0 3px var(--warn-bg), var(--elev-1);
+}
+.mode-card.drill-seq-card:hover {
+  border-color: var(--warn-text);
+  box-shadow: 0 0 0 4px var(--warn-bg), var(--elev-2);
+}

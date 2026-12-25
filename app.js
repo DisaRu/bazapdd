@@ -527,16 +527,19 @@ function renderQuestion() {
     dotsEl.scrollTo({ left: Math.max(0, activeDot.offsetLeft - dotsEl.clientWidth / 2 + activeDot.offsetWidth / 2), behavior: "smooth" });
   }
 
-  const bodyEl = document.getElementById("quizBody");
   const imgBox = document.getElementById("qImageBox");
   const imgEl = document.getElementById("qImage");
+  const noImgEl = document.getElementById("qNoImage");
   if (q.img) {
     imgEl.src = q.img;
-    imgBox.classList.remove("hidden");
-    bodyEl.classList.add("has-image");
+    imgEl.classList.remove("hidden");
+    if (noImgEl) noImgEl.classList.add("hidden");
+    imgBox.classList.remove("no-img");
   } else {
-    imgBox.classList.add("hidden");
-    bodyEl.classList.remove("has-image");
+    imgEl.removeAttribute("src");
+    imgEl.classList.add("hidden");
+    if (noImgEl) noImgEl.classList.remove("hidden");
+    imgBox.classList.add("no-img");
   }
 
   const catSlug = STATE.category === "CD" ? "cd" : "ab";
@@ -581,9 +584,11 @@ function renderQuestion() {
 
   const nextBtn = document.getElementById("btnNext");
   if (session.drillResetPending) {
+    nextBtn.disabled = false;
     nextBtn.className = "btn btn-danger";
     nextBtn.textContent = "↺ Сначала";
   } else {
+    nextBtn.disabled = !answered;
     nextBtn.className = "btn btn-primary";
     nextBtn.textContent = session.index === session.questions.length - 1 ? "Завершить" : "Дальше →";
   }
@@ -705,6 +710,7 @@ window.toggleAutoNext = () => {
 window.nextQuestion = () => {
   clearAutoNextTimer();
   if (!session) return;
+  if (!session.drillResetPending && session.selected[session.index] === null) return;
 
   if (session.drillResetPending) {
     PddSound.reset();

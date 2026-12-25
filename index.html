@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Тренажёр ПДД РФ 2027 — Экзамен ГИБДД и Зубрёжка билетов (A/B, C/D)</title>
   <meta name="description" content="Веб-тренажёр ПДД РФ с сохранением прогресса в IndexedDB: категории A/B и C/D, официальный экзамен ГИБДД с таймером и +5 вопросами, зубрёжка подряд и рандом, работа над ошибками и звуковое сопровождение.">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=28">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="img/icon-192.png" type="image/png">
   <meta name="theme-color" content="#111827">
@@ -229,13 +229,9 @@
     <!-- ЭКРАН ТЕСТИРОВАНИЯ -->
     <section id="viewQuiz" class="card hidden">
       <div class="quiz-header">
-        <div class="quiz-title-wrap">
-          <span id="quizTitle" class="quiz-title">Билет №1</span>
-          <span id="quizCounter" class="badge">Вопрос 1 из 20</span>
-        </div>
-        <div class="quiz-meta">
-          <span id="timerPill" class="timer-pill hidden">⏱ 20:00</span>
-        </div>
+        <span id="timerPill" class="timer-pill hidden">⏱ 20:00</span>
+        <span id="quizTitle" class="quiz-title">Билет №1</span>
+        <span id="quizCounter" class="quiz-counter">Вопрос 1 из 20</span>
       </div>
 
       <div id="drillBanner" class="drill-banner hidden"></div>
@@ -243,8 +239,9 @@
       <div id="qDots" class="q-dots"></div>
 
       <div id="quizBody" class="quiz-body">
-        <div id="qImageBox" class="q-image-box hidden">
-          <img id="qImage" src="" alt="Иллюстрация дорожной ситуации ПДД">
+        <div id="qImageBox" class="q-image-box">
+          <img id="qImage" src="" alt="Иллюстрация дорожной ситуации ПДД" class="hidden">
+          <span id="qNoImage" class="q-no-image">Вопрос без картинки</span>
         </div>
         <div>
           <div class="question-box">
@@ -348,6 +345,6 @@
   <script src="sound.js?v=6" defer></script>
   <script src="promo.js?v=6" defer></script>
   <script src="share.js?v=7" defer></script>
-  <script src="app.js?v=16" defer></script>
+  <script src="app.js?v=17" defer></script>
 </body>
 </html>

@@ -220,7 +220,10 @@ window.renderHome = () => {
     })
     .join("");
 
-  if (window.PddPromo) PddPromo.renderSlot("promoHomeSlot", "homeBanner");
+  if (window.PddPromo) {
+    PddPromo.renderSlot("promoHomeSlot", "homeBanner");
+    PddPromo.renderSlot("promoHomeBottomSlot", "homeBottom");
+  }
 };
 
 function startTimer(seconds) {
@@ -448,6 +451,7 @@ window.openCheatsheet = async (tab = "regulator") => {
   const modal = document.getElementById("cheatModal");
   modal.classList.remove("hidden");
   renderCheatTab(tab);
+  if (window.PddPromo) PddPromo.renderSlot("promoCheatSlot", "cheatSheet");
 };
 
 window.closeCheatsheet = () => {

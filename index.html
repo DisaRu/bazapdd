@@ -21,22 +21,24 @@
   <div class="app-shell">
     <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <header class="topbar">
-      <div class="brand" onclick="renderHome()" title="На главный экран">
-        <span class="brand-logo">ПДД 2027</span>
-        <span class="brand-name">Тренажёр</span>
+      <div class="topbar-main">
+        <div class="brand" onclick="renderHome()" title="На главный экран">
+          <span class="brand-logo">ПДД 2027</span>
+          <span class="brand-name">Тренажёр</span>
+        </div>
+        <div class="action-pills">
+          <button id="btnInstall" class="install-btn" onclick="installToHomeScreen()" title="Установить на экран">📲<span class="install-label">На экран</span></button>
+          <div class="theme-picker-wrap">
+            <button id="btnTheme" class="icon-btn theme-btn" onclick="PddTheme.toggleMenu()" aria-label="Цветовая схема" aria-expanded="false" title="Цветовая схема">🎨<span id="themeCurrentDot" class="theme-dot"></span></button>
+            <div id="themePopover" class="theme-popover hidden" role="menu" aria-label="Выбор цветовой схемы"></div>
+          </div>
+          <button id="btnFullscreen" class="icon-btn fs-btn" onclick="PddTheme.toggleFullscreen()" aria-label="На весь экран" title="На весь экран"><span class="fs-ico">⛶</span><span class="fs-label">Весь экран</span></button>
+          <button id="btnSound" class="icon-btn sound-btn" onclick="toggleSound()" aria-label="Звук" title="Звук">🔊</button>
+        </div>
       </div>
-      <div class="top-controls">
-        <div class="cat-switch" role="group" aria-label="Выбор категории прав">
-          <button id="btnCatAB" class="cat-btn active" onclick="switchCategory('AB')">A / B</button>
-          <button id="btnCatCD" class="cat-btn" onclick="switchCategory('CD')">C / D</button>
-        </div>
-        <button id="btnInstall" class="install-btn" onclick="installToHomeScreen()" title="Установить на экран">📲 <span class="install-label">На экран</span></button>
-        <div class="theme-picker-wrap">
-          <button id="btnTheme" class="icon-btn theme-btn" onclick="PddTheme.toggleMenu()" aria-label="Цветовая схема" aria-expanded="false" title="Цветовая схема">🎨<span id="themeCurrentDot" class="theme-dot"></span></button>
-          <div id="themePopover" class="theme-popover hidden" role="menu" aria-label="Выбор цветовой схемы"></div>
-        </div>
-        <button id="btnFullscreen" class="icon-btn fs-btn" onclick="PddTheme.toggleFullscreen()" aria-label="На весь экран" title="На весь экран"><span class="fs-ico">⛶</span><span class="fs-label">Весь экран</span></button>
-        <button id="btnSound" class="icon-btn" onclick="toggleSound()" aria-label="Звук">🔊</button>
+      <div class="cat-switch" role="group" aria-label="Выбор категории прав">
+        <button id="btnCatAB" class="cat-btn active" onclick="switchCategory('AB')">Категория A / B</button>
+        <button id="btnCatCD" class="cat-btn" onclick="switchCategory('CD')">Категория C / D</button>
       </div>
     </header>
 
@@ -205,6 +207,8 @@
       <div style="text-align:right;">
         <button class="btn btn-ghost" onclick="resetCategoryProgress()">Сбросить прогресс текущей категории</button>
       </div>
+      <!-- РЕКЛАМНЫЙ СЛОТ №4 ВНИЗУ ГЛАВНОЙ -->
+      <div id="promoHomeBottomSlot" class="promo-wrap"></div>
     </main>
 
     <!-- ЭКРАН ТЕСТИРОВАНИЯ -->
@@ -318,6 +322,8 @@
         <button class="icon-btn cheat-tab-btn" data-tab="fines" onclick="renderCheatTab('fines')">Штрафы КоАП</button>
       </div>
       <div id="cheatBody"></div>
+      <!-- РЕКЛАМНЫЙ СЛОТ №5 В ШПАРГАЛКАХ -->
+      <div id="promoCheatSlot" class="promo-wrap hidden" style="margin-top:12px;margin-bottom:0;"></div>
     </div>
   </div>
 

@@ -13,6 +13,16 @@ const PddPromo = (() => {
         url: "#promo-autoschool",
         rsyaBlockId: ""
       },
+      homeBottom: {
+        icon: "🩺",
+        accent: "#06b6d4",
+        badge: "Реклама • Медсправка ГИБДД",
+        title: "Водительская медкомиссия (форма 003-В/у) за 20 минут без очередей",
+        text: "Официальная справка для экзамена в ГИБДД и замены прав с лицензией Минздрава.",
+        cta: "Записаться →",
+        url: "#promo-medspravka",
+        rsyaBlockId: ""
+      },
       afterAnswer: {
         icon: "🔍",
         accent: "#10b981",
@@ -28,9 +38,19 @@ const PddPromo = (() => {
         accent: "#f59e0b",
         badge: "Реклама • Страхование",
         title: "Калькулятор ОСАГО онлайн — сравнение цен по 18 страховым",
-        text: "Оформление е-ОСАГО для начинающих водителей без скрытых комиссий за 3 минуты.",
-        cta: "Рассчитать полис →",
+        text: "Оформление электронного полиса за 5 минут на почту без комиссий и навязанных допов.",
+        cta: "Рассчитать ОСАГО →",
         url: "#promo-osago",
+        rsyaBlockId: ""
+      },
+      cheatSheet: {
+        icon: "🧾",
+        accent: "#8b5cf6",
+        badge: "Реклама • Сервис для водителей",
+        title: "Проверка и оплата штрафов ГИБДД по фото СТС или номеру ВУ",
+        text: "Мгновенные уведомления о новых постановлениях и официальная квитанция в архив.",
+        cta: "Проверить штрафы →",
+        url: "#promo-fines",
         rsyaBlockId: ""
       }
     }
@@ -61,7 +81,7 @@ const PddPromo = (() => {
     el.classList.remove("hidden");
     el.innerHTML = `
       <a href="${slot.url}" class="promo-card" style="--promo-accent:${slot.accent}" rel="nofollow sponsored"
-         onclick="event.preventDefault(); alert('Это нативный рекламный блок (${slotKey}). В файле promo.js сюда подставляется ваша партнёрская ссылка CPA или ID блока Рекламной сети Яндекса.');">
+         onclick="event.preventDefault(); alert('Нативный рекламный слот: ${slotKey}. Подставьте сюда партнёрскую ссылку CPA или rsyaBlockId в файле promo.js.');">
         <div class="promo-top">
           <span class="promo-badge">${slot.badge}</span>
           <span class="promo-erid">erid: demo-2027</span>

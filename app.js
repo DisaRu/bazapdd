@@ -535,7 +535,8 @@ function renderQuestion() {
     bodyEl.classList.remove("has-image");
   }
 
-  document.getElementById("qTopicTag").textContent = `Билет ${q.ticket}, вопрос ${q.num} • ${q.topic}`;
+  const catSlug = STATE.category === "CD" ? "cd" : "ab";
+  document.getElementById("qTopicTag").innerHTML = `<a href="${catSlug}/bilet-${q.ticket}.html#q-${q.num}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline dotted;" title="Открыть разбор билета в новой вкладке">Билет ${q.ticket}, вопрос ${q.num} 📖</a> • ${q.topic}`;
 
   const favBtn = document.getElementById("btnFavQuestion");
   const isFav = Boolean(p.favorites && p.favorites[q.id]);

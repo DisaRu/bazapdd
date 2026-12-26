@@ -58,17 +58,18 @@
       const st = document.createElement("style");
       st.textContent = `
         .sp-backdrop {
-          position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+          position: fixed; inset: 0; background: rgba(5, 10, 20, 0.65);
           z-index: 9998; display: none; align-items: flex-end; justify-content: center;
-          padding: 12px; backdrop-filter: blur(2px);
+          padding: 12px; backdrop-filter: blur(4px);
         }
         .sp-backdrop.is-open { display: flex; }
         .sp-card {
-          position: fixed; z-index: 9999; width: min(360px, calc(100vw - 24px));
-          background: var(--card, #ffffff); color: var(--text, #0f172a);
-          border: 1px solid var(--border, #e2e8f0); border-radius: 14px;
-          box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
-          padding: 14px; font-family: inherit; font-size: 14px; line-height: 1.45;
+          position: fixed; z-index: 9999; width: min(370px, calc(100vw - 24px));
+          background: var(--surface, #131b2b); color: var(--text, #f1f5f9);
+          border: 1px solid var(--border-hi, rgba(96, 165, 250, 0.45));
+          border-radius: var(--radius-sm, 14px);
+          box-shadow: var(--elev-3, 0 18px 44px rgba(0, 0, 0, 0.52));
+          padding: 14px 16px; font-family: inherit; font-size: 14px; line-height: 1.45;
           display: none; box-sizing: border-box;
         }
         .sp-card.is-open { display: block; animation: spFade .16s ease-out; }
@@ -77,10 +78,10 @@
           overflow-y: auto; margin-bottom: env(safe-area-inset-bottom, 8px);
         }
         @keyframes spFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-        .sp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .sp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
         .sp-img-wrap {
           flex: 0 0 64px; width: 64px; height: 64px; border-radius: 10px;
-          background: #f8fafc; border: 1px solid var(--border, #e2e8f0);
+          background: #ffffff; border: 1px solid var(--border, rgba(148, 163, 184, 0.2));
           display: flex; align-items: center; justify-content: center; padding: 6px; box-sizing: border-box;
         }
         .sp-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
@@ -88,19 +89,28 @@
         .sp-badge {
           display: inline-block; font-size: 12px; font-weight: 700;
           padding: 2px 8px; border-radius: 6px;
-          background: rgba(37, 99, 235, 0.12); color: #2563eb; margin-bottom: 4px;
+          background: var(--accent-soft, rgba(59, 130, 246, 0.16));
+          color: var(--accent, #3b82f6); margin-bottom: 4px;
         }
-        .sp-title { font-weight: 700; font-size: 15px; line-height: 1.25; margin: 0; }
+        .sp-title {
+          font-weight: 700; font-size: 15px; line-height: 1.3; margin: 0;
+          color: var(--text, #f1f5f9);
+        }
         .sp-close {
-          align-self: flex-start; background: none; border: none; color: var(--muted, #64748b);
-          font-size: 20px; line-height: 1; cursor: pointer; padding: 2px 6px; display: none;
+          align-self: flex-start; background: var(--surface-2, #1a2438);
+          border: 1px solid var(--border, rgba(148, 163, 184, 0.15));
+          border-radius: 8px; color: var(--muted, #94a3b8);
+          font-size: 16px; line-height: 1; cursor: pointer; padding: 6px 9px; display: none;
         }
         .sp-card.is-modal .sp-close { display: block; }
-        .sp-desc { margin: 0 0 10px; color: var(--muted, #475569); font-size: 13px; }
-        .sp-foot { display: flex; justify-content: flex-end; }
+        .sp-desc { margin: 0 0 12px; color: var(--muted, #94a3b8); font-size: 13.5px; line-height: 1.5; }
+        .sp-foot {
+          display: flex; justify-content: flex-end; padding-top: 8px;
+          border-top: 1px solid var(--border, rgba(148, 163, 184, 0.15));
+        }
         .sp-more {
           display: inline-flex; align-items: center; gap: 4px;
-          font-size: 13px; font-weight: 600; color: #2563eb; text-decoration: none;
+          font-size: 13px; font-weight: 600; color: var(--accent, #3b82f6); text-decoration: none;
         }
         .sp-more:hover { text-decoration: underline; }
       `;

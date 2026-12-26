@@ -10,7 +10,7 @@ new_domain = sys.argv[1].rstrip("/")
 if not new_domain.startswith("http"):
     new_domain = "https://" + new_domain
 
-old_domain = "https://" + "pdd2027.ru"
+old_domain = "https://" + "pddbazar.ru"
 base = Path(__file__).resolve().parent
 count = 0
 

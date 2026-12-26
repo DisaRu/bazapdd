@@ -2,8 +2,8 @@
   const scriptEl = document.currentScript;
   const basePath = scriptEl && scriptEl.getAttribute("src") && scriptEl.getAttribute("src").startsWith("../") ? "../" : "";
 
-  const cacheMap = { sign: null, mark: null };
-  const fetchPromises = { sign: null, mark: null };
+  const cacheMap = { sign: null, mark: null, rule: null };
+  const fetchPromises = { sign: null, mark: null, rule: null };
   let activeLink = null;
   let hoverTimer = null;
   let hideTimer = null;
@@ -17,8 +17,8 @@
     let text = String(raw || "");
     text = text.split(/[-]{5,}|<\*>|Наказание за нарушение/i)[0];
     text = text.replace(/\s+/g, " ").trim();
-    if (text.length > 260) {
-      text = text.slice(0, 257).replace(/\s+\S*$/, "") + "…";
+    if (text.length > 340) {
+      text = text.slice(0, 337).replace(/\s+\S*$/, "") + "…";
     }
     return text;
   }
@@ -26,8 +26,8 @@
   function loadData(kind) {
     if (cacheMap[kind]) return Promise.resolve(cacheMap[kind]);
     if (fetchPromises[kind]) return fetchPromises[kind];
-    const file = kind === "mark" ? "data/markings.json" : "data/signs.json";
-    const label = kind === "mark" ? "Разметка" : "Знак";
+    const file = kind === "mark" ? "data/markings.json" : kind === "rule" ? "data/rules.json" : "data/signs.json";
+    const label = kind === "mark" ? "Разметка" : kind === "rule" ? "ПДД РФ, п." : "Знак";
     fetchPromises[kind] = fetch(basePath + file)
       .then((r) => r.json())
       .then((groups) => {
@@ -37,8 +37,8 @@
             map[normNum(item.number)] = {
               label,
               number: item.number,
-              title: item.title,
-              desc: cleanDesc(item.description),
+              title: item.title || g.category || "Правила дорожного движения",
+              desc: cleanDesc(item.description || item.text),
               image: item.image ? basePath + item.image : ""
             };
           });
@@ -211,14 +211,14 @@
   }
 
   function getSignLink(target) {
-    const a = target && target.closest ? target.closest("a[href*='#sign-'], a[href*='#mark-']") : null;
+    const a = target && target.closest ? target.closest("a[href*='#sign-'], a[href*='#mark-'], a[href*='#p-']") : null;
     if (!a || (cardEl && cardEl.contains(a))) return null;
     return a;
   }
 
   function extractKey(a) {
     const hash = a.getAttribute("href").split("#")[1] || "";
-    return { kind: hash.startsWith("mark-") ? "mark" : "sign", key: hash.replace(/^(?:sign|mark)-/, "") };
+    return { kind: hash.startsWith("mark-") ? "mark" : hash.startsWith("p-") ? "rule" : "sign", key: hash.replace(/^(?:sign|mark|p)-/, "") };
   }
 
   const isTouchLike = () => window.matchMedia("(hover: none), (pointer: coarse)").matches;

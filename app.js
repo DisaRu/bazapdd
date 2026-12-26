@@ -171,6 +171,9 @@ function stopTimer() {
 }
 
 window.renderHome = () => {
+  if (window.location.search && !activeChallenge) {
+    window.history.replaceState(null, "", window.location.pathname);
+  }
   clearAutoNextTimer();
   stopTimer();
   session = null;

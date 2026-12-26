@@ -1109,7 +1109,76 @@
 7.16. На мотоциклах нет предусмотренных конструкцией дуг безопасности.
 7.17. На мотоциклах и мопедах нет предусмотренных конструкцией подножек, поперечных рукояток для пассажиров на седле.
 7.18. В конструкцию транспортного средства внесены изменения без разрешения Государственной инспекции безопасности дорожного движения Министерства внутренних дел Российской Федерации или иных органов, определяемых Правительством Российской Федерации.
-* Приложение 1 — Дорожные знаки
-* Приложение 2 — Дорожная разметка и ее характеристики
-0</p></article></div></section>
+</p></article></div></section>
 </main></main>
+
+    <button type="button" class="to-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Наверх">↑ Наверх</button>
+
+    <footer class="app-footer">
+      <span>© 2027 Тренажёр ПДД РФ • Текст ПДД РФ 2027</span>
+      <div class="footer-links">
+        <a href="../index.html" style="color:var(--accent);">Главная</a>
+        <a href="lovushki-pdd.html" style="color:var(--accent);">Топ-30 ловушек</a>
+        <a href="regulirovshchik.html" style="color:var(--accent);">Регулировщик</a>
+        <a href="shtrafy-koap.html" style="color:var(--accent);">Штрафы 2027</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../promo.js?v=6" defer></script>
+  <script>
+    function filterSigns(groupKey, btn) {
+      document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll(".sign-group").forEach(sec => {
+        sec.style.display = (groupKey === "all" || sec.dataset.group === groupKey) ? "" : "none";
+      });
+      window.scrollTo({ top: 110, behavior: "smooth" });
+    }
+    function searchSigns(q) {
+      const needle = q.trim().toLowerCase();
+      document.querySelectorAll(".sign-item").forEach(card => {
+        card.style.display = (!needle || card.dataset.search.includes(needle)) ? "" : "none";
+      });
+      document.querySelectorAll(".sign-group").forEach(sec => {
+        const visible = Array.from(sec.querySelectorAll(".sign-item")).some(el => el.style.display !== "none");
+        sec.style.display = visible ? "" : "none";
+      });
+    }
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.PddPromo) PddPromo.renderSlot("promoSeoSlot", "finishScreen");
+    });
+  </script>
+
+<style>
+  .sign-item { scroll-margin-top: 84px; transition: box-shadow .35s ease, border-color .35s ease; }
+  .sign-item.is-highlighted { border-color: #2563eb !important; box-shadow: 0 0 0 4px rgba(37,99,235,.28) !important; }
+</style>
+<script>
+(function(){
+  function focusRule(){
+    var h = window.location.hash;
+    if (!h || h.indexOf('#p-') !== 0) return;
+    var el = document.getElementById(h.slice(1));
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('is-highlighted');
+      setTimeout(function(){ el.classList.remove('is-highlighted'); }, 2600);
+    }
+  }
+  window.addEventListener('DOMContentLoaded', focusRule);
+  window.addEventListener('hashchange', focusRule);
+})();
+</script>
+<script>
+function filterGroup(grp, btn) {
+  document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.sign-group').forEach(sec => {
+    sec.style.display = (grp === 'all' || sec.dataset.group === grp) ? '' : 'none';
+  });
+}
+</script>
+  <script src="../sign-popover.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,5 @@
 (function () {
-  const scriptEl = document.currentScript;
-  const basePath = scriptEl && scriptEl.getAttribute("src") && scriptEl.getAttribute("src").startsWith("../") ? "../" : "";
+  const basePath = /^\/(ab|cd|temy|shpargalki)\//.test(window.location.pathname) ? "../" : "";
 
   const cacheMap = { sign: null, mark: null, rule: null };
   const fetchPromises = { sign: null, mark: null, rule: null };
@@ -221,7 +220,7 @@
     return { kind: hash.startsWith("mark-") ? "mark" : hash.startsWith("p-") ? "rule" : "sign", key: hash.replace(/^(?:sign|mark|p)-/, "") };
   }
 
-  const isTouchLike = () => window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  const isTouchLike = () => window.matchMedia("(hover: none), (pointer: coarse)").matches || window.innerWidth <= 820;
 
   // Десктоп: наведение мышкой
   document.addEventListener("mouseover", (e) => {

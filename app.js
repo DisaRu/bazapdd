@@ -974,6 +974,34 @@ async function initApp() {
     await window.startUniqueCD();
     return;
   }
+  if (paramMode === "hardcore" || paramMode === "drill_seq") {
+    window.startDrillSequential();
+    return;
+  }
+  if (paramMode === "random" || paramMode === "drill_rand") {
+    window.startDrillRandom();
+    return;
+  }
+  if (paramMode === "exam") {
+    window.startExam();
+    return;
+  }
+  if (paramMode === "traps") {
+    const trapPairs = [[1, 9], [1, 9], [2, 2], [2, 2], [3, 9], [3, 9], [4, 10], [5, 3], [5, 3], [6, 12], [6, 12], [7, 3], [7, 3], [8, 8], [8, 8], [9, 8], [9, 8], [10, 16], [10, 16], [11, 10], [12, 12], [12, 12], [13, 3], [13, 3], [14, 5], [14, 5], [15, 3], [15, 3], [16, 5], [16, 5], [17, 9], [17, 9], [18, 9], [18, 9], [19, 12], [19, 12], [20, 12], [20, 12], [22, 9], [22, 9], [23, 9], [23, 9], [25, 11], [25, 11], [26, 2], [26, 2], [28, 12], [28, 12], [30, 3], [30, 3], [35, 17], [36, 12], [36, 12], [37, 7], [37, 7], [38, 5], [38, 5]];
+    const trapPool = trapPairs
+      .map(([b, q]) => ALL_QUESTIONS.find((item) => item.ticket === b && item.number === q))
+      .filter(Boolean);
+    if (trapPool.length) {
+      startSession({
+        mode: "topic",
+        title: "Топ-30 вопросов-ловушек ПДД",
+        questions: trapPool,
+        timeSec: 0,
+        isExam: false
+      });
+      return;
+    }
+  }
   if (paramTopic) {
     startTopic(paramTopic);
     return;

@@ -22,4 +22,5 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://pddbazar.ru
+Sitemap: https://pddbazar.ru/sitemap.xml
+

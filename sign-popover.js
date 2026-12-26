@@ -2,8 +2,8 @@
   const scriptEl = document.currentScript;
   const basePath = scriptEl && scriptEl.getAttribute("src") && scriptEl.getAttribute("src").startsWith("../") ? "../" : "";
 
-  let signsMap = null;
-  let fetchPromise = null;
+  const cacheMap = { sign: null, mark: null };
+  const fetchPromises = { sign: null, mark: null };
   let activeLink = null;
   let hoverTimer = null;
   let hideTimer = null;
@@ -23,29 +23,31 @@
     return text;
   }
 
-  function loadSigns() {
-    if (signsMap) return Promise.resolve(signsMap);
-    if (fetchPromise) return fetchPromise;
-    fetchPromise = fetch(basePath + "data/signs.json")
+  function loadData(kind) {
+    if (cacheMap[kind]) return Promise.resolve(cacheMap[kind]);
+    if (fetchPromises[kind]) return fetchPromises[kind];
+    const file = kind === "mark" ? "data/markings.json" : "data/signs.json";
+    const label = kind === "mark" ? "Разметка" : "Знак";
+    fetchPromises[kind] = fetch(basePath + file)
       .then((r) => r.json())
       .then((groups) => {
         const map = Object.create(null);
         (groups || []).forEach((g) => {
           (g.items || []).forEach((item) => {
             map[normNum(item.number)] = {
+              label,
               number: item.number,
               title: item.title,
-              category: g.category || "",
               desc: cleanDesc(item.description),
               image: item.image ? basePath + item.image : ""
             };
           });
         });
-        signsMap = map;
+        cacheMap[kind] = map;
         return map;
       })
       .catch(() => null);
-    return fetchPromise;
+    return fetchPromises[kind];
   }
 
   let styleInjected = false;
@@ -179,9 +181,9 @@
     isModalMode = modal;
     cardEl.innerHTML = `
       <div class="sp-head">
-        ${item.image ? `<div class="sp-img-wrap"><img src="${item.image}" alt="Знак ${item.number}"></div>` : ""}
+        ${item.image ? `<div class="sp-img-wrap"><img src="${item.image}" alt="${item.label || 'Знак'} ${item.number}"></div>` : ""}
         <div class="sp-meta">
-          <span class="sp-badge">Знак ${item.number}</span>
+          <span class="sp-badge">${item.label || 'Знак'} ${item.number}</span>
           <h4 class="sp-title">${item.title}</h4>
         </div>
         <button type="button" class="sp-close" aria-label="Закрыть">✕</button>
@@ -209,14 +211,14 @@
   }
 
   function getSignLink(target) {
-    const a = target && target.closest ? target.closest("a[href*='#sign-']") : null;
+    const a = target && target.closest ? target.closest("a[href*='#sign-'], a[href*='#mark-']") : null;
     if (!a || (cardEl && cardEl.contains(a))) return null;
     return a;
   }
 
   function extractKey(a) {
     const hash = a.getAttribute("href").split("#")[1] || "";
-    return hash.replace(/^sign-/, "");
+    return { kind: hash.startsWith("mark-") ? "mark" : "sign", key: hash.replace(/^(?:sign|mark)-/, "") };
   }
 
   const isTouchLike = () => window.matchMedia("(hover: none), (pointer: coarse)").matches;
@@ -231,9 +233,10 @@
     clearTimeout(hoverTimer);
     hoverTimer = setTimeout(async () => {
       activeLink = a;
-      const map = await loadSigns();
+      const info = extractKey(a);
+      const map = await loadData(info.kind);
       if (!map || activeLink !== a) return;
-      const item = map[extractKey(a)];
+      const item = map[info.key];
       if (item) renderCard(item, a.getAttribute("href"), false);
     }, 120);
   });
@@ -252,12 +255,13 @@
     if (!a) return;
     if (!isTouchLike()) return; // На ПК обычный клик переходит в справочник
     e.preventDefault();
-    const map = await loadSigns();
+    const info = extractKey(a);
+    const map = await loadData(info.kind);
     if (!map) {
       window.open(a.getAttribute("href"), "_blank", "noopener");
       return;
     }
-    const item = map[extractKey(a)];
+    const item = map[info.key];
     if (item) {
       activeLink = a;
       renderCard(item, a.getAttribute("href"), true);

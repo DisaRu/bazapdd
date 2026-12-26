@@ -615,6 +615,12 @@ function linkifySigns(raw) {
       const anchor = "sign-" + num.toLowerCase().replace(/\./g, "-");
       return `${lead}<a href="shpargalki/dorozhnye-znaki.html#${anchor}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline dotted;font-weight:600;" title="Открыть знак ${num} в новой вкладке">${prefix}${num}</a>`;
     }
+  ).replace(
+    /(^|[^\w\u0400-\u04FF-])((?:разметк(?:а|и|е|у|ой|ою)|лини(?:я|и|ей|ю)\s+разметки)\s+)([12]\.\d+(?:\.\d+)?)(?![\d.])/gi,
+    (_, lead, prefix, num) => {
+      const anchor = "mark-" + num.toLowerCase().replace(/\./g, "-");
+      return `${lead}<a href="shpargalki/dorozhnaya-razmetka.html#${anchor}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline dotted;font-weight:600;" title="Открыть разметку ${num} в новой вкладке">${prefix}${num}</a>`;
+    }
   );
 }
 

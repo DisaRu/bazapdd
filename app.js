@@ -577,7 +577,7 @@ function renderQuestion() {
   if (answered) {
     const isOk = chosen === q._correct;
     tipEl.className = isOk ? "tip-box" : "tip-box err-tip";
-    tipEl.innerHTML = `<strong>${isOk ? "✅ Верно!" : "❌ Ошибка — разбор по ПДД:"}</strong>${q.tip}`;
+    tipEl.innerHTML = `<strong>${isOk ? "✅ Верно!" : "❌ Ошибка — разбор по ПДД:"}</strong>${linkifySigns(q.tip)}`;
     tipEl.classList.remove("hidden");
     if (window.PddPromo) PddPromo.renderSlot("promoQuizSlot", "afterAnswer");
   } else {
@@ -603,6 +603,20 @@ window.jumpTo = (idx) => {
   session.index = idx;
   renderQuestion();
 };
+
+function linkifySigns(raw) {
+  const safe = String(raw || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  return safe.replace(
+    /(^|[^\w\u0400-\u04FF-])((?:знак(?:а|у|ом|е|и|ов|ам|ами|ах)?|таб(?:лиц[аеуы]|личк[аеуи])?\.?)\s+)(\d+\.\d+(?:\.\d+)?(?:[а-яА-Яa-zA-Z])?)(?![\d.])/gi,
+    (_, lead, prefix, num) => {
+      const anchor = "sign-" + num.toLowerCase().replace(/\./g, "-");
+      return `${lead}<a href="shpargalki/dorozhnye-znaki.html#${anchor}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline dotted;font-weight:600;" title="Открыть знак ${num} в новой вкладке">${prefix}${num}</a>`;
+    }
+  );
+}
 
 window.chooseAnswer = async (idx) => {
   if (!session || session.selected[session.index] !== null) return;
